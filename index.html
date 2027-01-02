@@ -51,3 +51,15 @@ else show('off','Car is charging','The real car is not available now. Play the s
 catch(e){show('off','Could not check the car','Try again in a few minutes, or play the simulator.')}}
 $('again').onclick=()=>{show('','Checking the car…','Please wait a moment.');check()};check();setInterval(()=>{if(!document.hidden)check()},90000);
 </script></body></html>
+<audio id="bgm" src="music.mp3" loop></audio>
+<button id="bgmBtn" style="position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:99999;padding:8px 14px;border:1px solid #0ff;border-radius:20px;background:#111;color:#fff">🎵 Music ON</button>
+<script>
+(function(){
+  var m = document.getElementById('bgm');
+  var b = document.getElementById('bgmBtn');
+  b.onclick = function(){
+    if (m.paused) { m.play(); b.textContent = '🔇 Music OFF'; }
+    else { m.pause(); b.textContent = '🎵 Music ON'; }
+  };
+})();
+</script>
